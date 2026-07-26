@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import './index.css';
 
 export default function Login() {
@@ -46,12 +46,12 @@ export default function Login() {
             />
           </div>
           <div className="forgot-password">
-            <a href="#">Forgot password?</a>
+            <Link to="/forgot-password">Forgot password?</Link>
           </div>
           <button type="submit" className="login-button">Log In</button>
         </form>
         <div className="signup-link">
-          Don't have an account? <a href="#">Sign up</a>
+          Don't have an account? <Link to="/signup">Sign up</Link>
         </div>
       </div>
     </div>
