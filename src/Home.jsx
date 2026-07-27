@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useCart } from './CartContext';
 import './index.css';
 
 const FOOD_ITEMS = [
@@ -50,6 +51,7 @@ const FOOD_ITEMS = [
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+  const { cart, addToCart } = useCart();
 
   const handleLogout = () => {
     navigate('/');
@@ -69,7 +71,10 @@ export default function Home() {
           <h1>FOMATO</h1>
         </div>
         <div className="nav-actions">
-          <button className="cart-btn">🛒 Cart</button>
+          <button className="cart-btn" onClick={() => navigate('/cart')}>
+            🛒 Cart
+            {cart.length > 0 && <span className="cart-badge">{cart.length}</span>}
+          </button>
           <button className="logout-btn" onClick={handleLogout}>Log Out</button>
         </div>
       </nav>
@@ -102,7 +107,9 @@ export default function Home() {
                 <p className="food-desc">{food.description}</p>
                 <div className="food-footer">
                   <span className="food-price">${food.price.toFixed(2)}</span>
-                  <button className="add-cart-btn">Add to Cart</button>
+                  <button className="add-cart-btn" onClick={() => addToCart(food)}>
+                    Add to Cart
+                  </button>
                 </div>
               </div>
             </div>
